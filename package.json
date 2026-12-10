@@ -40,7 +40,8 @@
     "test": "vitest run",
     "build": "rimraf dist && tsup && tsc --project tsconfig.build.json",
     "typecheck": "tsc --noEmit --project tsconfig.test.json --noEmit",
-    "lint": "oxlint && oxfmt --check ."
+    "lint": "oxlint && oxfmt --check .",
+    "prepare": "husky install"
   },
   "dependencies": {
     "commander": "^15.1.0",
@@ -58,6 +59,8 @@
     "@types/ttf2eot": "^2.0.2",
     "@types/ttf2woff": "^2.0.4",
     "@types/wawoff2": "^1.0.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "rimraf": "^6.1.4",
@@ -65,6 +68,15 @@
     "tsup": "^9.0.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "oxlint",
+      "oxfmt --write"
+    ],
+    "*.{md,json}": [
+      "oxfmt --write"
+    ]
   },
   "engines": {
     "node": ">= 24.14.0"

@@ -2,7 +2,7 @@ import { defineConfig } from 'tsup';
 
 export default defineConfig({
   entry: ['src/index.ts', 'src/cli/index.ts'],
-  dts: true,
+  dts: false,
   format: ['esm', 'cjs'],
   esbuildOptions(options) {
     const logOverride = options.logOverride ?? {};

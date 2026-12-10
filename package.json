@@ -38,7 +38,7 @@
   },
   "scripts": {
     "test": "vitest run",
-    "build": "rimraf dist && tsup",
+    "build": "rimraf dist && tsup && tsc --project tsconfig.build.json",
     "typecheck": "tsc --noEmit --project tsconfig.test.json --noEmit",
     "lint": "oxlint && oxfmt --check ."
   },

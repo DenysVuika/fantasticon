@@ -38,21 +38,13 @@
   },
   "scripts": {
     "test": "vitest run",
-    "test:watch": "vitest dev",
-    "build": "rimraf dist && npm run ts",
-    "ts": "tsup --dts --format esm,cjs src/index.ts src/cli/index.ts",
-    "build:package:cjs": "touch ./dist/cjs/package.json && echo '{\"type\": \"commonjs\"}' > ./dist/cjs/package.json",
-    "build:cjs": "tsc --project ./tsconfig.cjs.json && npm run build:package:cjs",
-    "build:package:esm": "touch ./dist/esm/package.json && echo '{\"type\": \"module\"}' > ./dist/esm/package.json",
-    "build:esm": "tsc --project ./tsconfig.json && npm run build:package:esm",
-    "watch": "npm run ts -- --watch",
+    "build": "rimraf dist && tsup",
     "typecheck": "tsc --noEmit --project tsconfig.test.json --noEmit",
-    "lint": "oxlint && oxfmt --check .",
-    "fix": "oxfmt --write ."
+    "lint": "oxlint && oxfmt --check ."
   },
   "dependencies": {
     "commander": "^15.0.0",
-    "handlebars": "^4.7.9",
+    "handlebars": "^4.7.10",
     "slugify": "^1.6.9",
     "svg2ttf": "^6.1.0",
     "svgicons2svgfont": "^16.0.0",
@@ -61,18 +53,18 @@
     "wawoff2": "^2.0.1"
   },
   "devDependencies": {
-    "@types/node": "^26.1.2",
+    "@types/node": "^26.6.6",
     "@types/svg2ttf": "^5.0.3",
     "@types/ttf2eot": "^2.0.2",
     "@types/ttf2woff": "^2.0.4",
     "@types/wawoff2": "^1.0.2",
-    "oxfmt": "^0.62.0",
-    "oxlint": "^1.77.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.90.0",
     "rimraf": "^6.1.3",
     "semantic-release": "^25.0.9",
     "tsup": "^8.5.1",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.10"
+    "vitest": "^5.1.2"
   },
   "jest": {
     "preset": "ts-jest",
@@ -90,5 +82,6 @@
   "engines": {
     "node": ">= 24.14.0"
   },
+  "packageManager": "pnpm@10.12.4",
   "prepublish": "build"
 }
